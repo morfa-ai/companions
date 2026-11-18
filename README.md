@@ -50,7 +50,7 @@ Choose the harness you want to connect for instructions:
 
 Add the marketplace:
 ```
-/plugin marketplace add neurowelt/companions
+/plugin marketplace add morfa-ai/companions
 ```
 
 Then install the plugin:
