@@ -65,7 +65,7 @@ Draft `00-charter.md` in plain language:
 
 ## Stage 1: Independent ideas
 
-Give every thinker the same approved charter and relevant material. Consult them independently, so none sees another's first ideas. Ask for mechanisms, not rewordings, including at least one direction that challenges an assumption.
+Write to every thinker as the `using-companions` skill says under "How to speak to a Companion": the charter's problem, context, and constraints as the ground, the relevant material as it is, and one open question about what could be done. The agreed number of ideas is the only format you ask for. Consult them independently, so none sees another's first ideas.
 
 Pool, deduplicate, and compress the responses into `01-first-ideas.md`. Each idea has:
 
@@ -77,7 +77,7 @@ Pool, deduplicate, and compress the responses into `01-first-ideas.md`. Each ide
 
 ## Stage 2: Develop and cross-pollinate
 
-Give every thinker the charter, the compressed first ideas, and the user's feedback. Ask them to strengthen useful directions, repair or discard misunderstandings, and fill important gaps. Combining ideas is optional; do not create hybrids for their own sake.
+Continue with each thinker as the `using-companions` skill says under "Rounds" of "How to speak to a Companion". Give every thinker the compressed first ideas and the user's feedback, and ask what they would build from the useful directions and what would fill the important gaps. Combining ideas is optional; do not create hybrids for their own sake.
 
 Compress the result into `02-developed-ideas.md` with the same self-contained card structure. A reference or a lineage never substitutes for explaining the idea.
 
@@ -85,7 +85,7 @@ Compress the result into `02-developed-ideas.md` with the same self-contained ca
 
 ## Stage 3: Converge
 
-Ask the same thinkers to challenge the remaining directions for clarity, relevance, distinctness, and tradeoffs. Then write `03-final-ideas.md` for someone who has read only the problem. Begin with a short restatement of the problem, and keep the smallest set that preserves genuinely different useful directions.
+Ask the same thinkers what would have to change first to make each remaining direction real. Judge the answers yourself for clarity, relevance, distinctness, and tradeoffs. Then write `03-final-ideas.md` for someone who has read only the problem. Begin with a short restatement of the problem, and keep the smallest set that preserves genuinely different useful directions.
 
 Each final idea includes:
 

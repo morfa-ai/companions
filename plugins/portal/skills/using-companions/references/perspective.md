@@ -12,7 +12,7 @@ Judge the input as "Understand the input first" in `SKILL.md` says. Clarify only
 - whether the user wants exploration, critique, extension, or a recommendation;
 - ambiguous acronyms, shorthand, or assumptions.
 
-For a critique, include the draft or artifact itself and ask what works, what is weak or missing, and how to improve it without losing its purpose.
+For a critique, include the draft or artifact itself and ask forward, as "How to speak to a Companion" in `SKILL.md` says: what the Companion would change, without losing the draft's purpose.
 
 ## Stage 1: Agree whom to ask
 
@@ -22,7 +22,7 @@ Agree the Companions with the user, unless they already named them, asked you to
 
 ## Stage 2: Consult independently
 
-Give every Companion the same complete frame, the same mode, and the same settings. Do not reveal one Companion's answer to another before each has answered. Declare the client tools the host can execute on every consultation; see [client tool declarations](client-tools.md).
+Give every Companion the same complete frame, the same mode, and the same settings. Do not reveal one Companion's answer to another before each has answered. Continue each Companion in its own thread, as "Rounds" under "How to speak to a Companion" in `SKILL.md` says. Declare the client tools the host can execute on every consultation; see [client tool declarations](client-tools.md).
 
 Use separate `answer` consultations, each with that Companion as `main`, for separate one-person views. Each `consult` returns a receipt; collect every run with `get_answer`. Never simulate a Companion when the service is unavailable.
 

@@ -37,9 +37,44 @@ The user's input is proper when all three hold:
 2. It contains, or points at, the actual material: the draft, the code, the document, the figures.
 3. A Companion could act on it without context that only you hold.
 
-When the input is proper, give the Companions the user's original material and words, not your summary of them. A summary keeps the claims and drops the concrete steps, and a Companion that reviews your summary is reviewing you. Add only what the Companion cannot see: expanded acronyms, hidden assumptions, constraints you know, and the exact point that needs another view.
+When the input is proper, give the Companions the user's original material and words, not your summary of them. A summary keeps the claims and drops the concrete steps, and a Companion that reviews your summary is reviewing you. Keep that material as it is, and write the ground and the question around it as "How to speak to a Companion" says, with only what the Companion cannot see: expanded acronyms, constraints you know, and the exact point that needs another view.
 
-When the input is not proper, help the user craft the message. Ask at least one clarifying question, and keep asking until you understand the task. Asking is a natural, expected part of using Companions. Then write a detailed message: the outcome, the context, the constraints, the exact question, and the original material wherever it exists. If you wrote parts of the message from your own understanding rather than from the user's words, show it to the user and let them correct it before you consult.
+When the input is not proper, help the user craft the message. Ask at least one clarifying question, and keep asking until you understand the task. Asking is a natural, expected part of using Companions. Then write the message as "How to speak to a Companion" says, with the original material wherever it exists. If you wrote parts of the message from your own understanding rather than from the user's words, show it to the user and let them correct it before you consult.
+
+## How to speak to a Companion
+
+### The register
+
+One register, always: a colleague over a drink who owns the situation. Not a task description, not an interview, not a role-play. The Companion is the person; speak to them as them ("your company", "your product", "walk the room with me").
+
+### The prompt shape: ground, then open
+
+1. **Ground in one to three sentences, stated as settled.** "X runs. Y pays. The numbers are in." The ground carries the outcome, the context, and the constraints, with every acronym spelled out. No evidence lists, no sources, no qualifiers. Companions inherit the hedging reflex of the models they run on: any crack in the ground ("we believe", "early results suggest") invites them to re-litigate whether the thing works, and the run dies in audit mode. The user's material follows the ground as it is: attach it or point at it, and do not argue for it.
+2. **One open question**, aimed at futures, not evaluation: "what could or should…", "what might be", "make it real". Never "assess", "validate", "check", "what's wrong with". When the user asks for a critique or a second opinion, ask it forward: "what would you change before this ships?"
+3. **Freedom clause at the end:** "…or whichever question is more interesting for you." Opinionated minds do their best work on the thread they choose.
+
+### What never goes in
+
+- No explanation of who the Companion is, no "you are…", no role-play framing.
+- No suggestions on how to answer, no requested structure, no forced perspective.
+- No hedging, and no mention that hedging exists or was removed, in the prompt or in any attached document. Strip the warnings written for you, the agent, from the copy of a document that a Companion reads.
+- No verdict requests. Asking a Companion "which is right" collapses the spread you paid for.
+
+### When it audits, when it echoes
+
+- **Audit drift**: the Companion grants the premise, then asks for validation, ratification, or more data. Do not argue, do not supply evidence. Next turn, force concrete world-building: "write the first deal", "walk the room with me", "what's hanging on the wall on day one", "who's the first stranger". Fiction and concreteness dissolve evaluation mode.
+- **Noun capture**: every Companion converges on the vocabulary of the document you supplied. The first round on a document maps the document, not the space. From the second round, move follow-ups off the document's nouns and onto the Companion's own freshest noun: the thing it coined, not the thing it was handed.
+
+### Rounds
+
+- Run Companions as independent parallel threads, with no cross-talk, each continued in its own thread as [the consultation protocol](references/protocol.md) says.
+- Follow-ups are short (one to three sentences), casual, on the single most alive thread from the last answer. Depth comes from the thread, not from longer prompts.
+- One cross-pollination per cycle: pose one Companion's strongest move to a different Companion, as a toy ("purely for the fun of it").
+- The condenser reads, not the orchestrator: when the host can start a subagent, let it condense each round. Collapse convergence hard, preserve divergence whole, and run a belief check every round: quote, per Companion, any hedging about the premise, any request for proof, any drift into verification. The belief check is the steering signal for the next round's register.
+
+### The one-line version
+
+Settled ground, one open future-question, freedom clause, zero meta; when it audits, make it build; when it echoes the document, steal its own newest noun; read with a condenser, belief-check every round.
 
 ## Choose whom to ask
 
