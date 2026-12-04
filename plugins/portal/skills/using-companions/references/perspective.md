@@ -12,7 +12,7 @@ Judge the input as "Understand the input first" in `SKILL.md` says. Clarify only
 - whether the user wants exploration, critique, extension, or a recommendation;
 - ambiguous acronyms, shorthand, or assumptions.
 
-For a critique, include the draft or artifact itself and ask forward, as "How to speak to a Companion" in `SKILL.md` says: what the Companion would change, without losing the draft's purpose.
+For a critique, include the draft or artifact itself and ask forward, as "How to speak to a Companion" in `SKILL.md` says: what the Companion changes before this ships.
 
 ## Stage 1: Agree whom to ask
 
@@ -30,8 +30,8 @@ Use separate `answer` consultations, each with that Companion as `main`, for sep
 
 Compress each response into the user's vocabulary and level of detail:
 
-- replace shorthand and abstraction with concrete language;
-- keep the core reasoning, uncertainty, and main tradeoff;
+- replace vague abstraction with concrete language, and keep the load-bearing nouns the Companion coined;
+- keep the core reasoning, where it breaks, and the price of admission;
 - preserve real disagreement; do not average it away, because disagreement is the signal;
 - attribute each view to its Companion.
 
@@ -40,7 +40,7 @@ Do not paste raw output. Offer the raw responses if the user wants the original 
 For several Companions, present:
 
 1. each translated perspective in its own short section;
-2. where they agree, read as weak evidence (see "Read the answers with care" in `SKILL.md`);
+2. shared ground, stated briefly, without treating agreement as proof (see "Read the answers with care" in `SKILL.md`);
 3. the important tensions or incompatible assumptions;
 4. your synthesis, labelled as yours: what the combined views imply for the user's task.
 

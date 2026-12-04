@@ -25,7 +25,7 @@ From plugin 0.9.2, API 0.9.12 and Portal 0.9.7 versions advance independently.
 
 ### Changed
 
-- `companions` and `portal`: the `brainstorm` skill starts when the user asks to brainstorm or when creative work would clearly gain from several different directions, and no longer on routine design of features, components or behaviour. It points at the `using-companions` skill for judging the input and choosing Companions.
+- `companions` and `portal`: the `brainstorm` skill starts when the user asks to brainstorm or when creative work would clearly gain from several different directions, and no longer on routine design of features, components or behaviour. It points at the `using-companions` skill for judging the input and choosing Companions. Stage 2 continues each thinker in its own thread with a short follow-up instead of sending every idea card, and the idea cards name the price of admission and a first move instead of a main tradeoff and a small next step.
 - **Breaking:** `companions` and `portal`: the protocol reference no longer names `cost` and `balance_after` in partial, failed and cancelled results, which API 0.11.0 and Portal 0.12.0 removed; the Portal reference no longer quotes the partial-answer hints and says to act on `partial_reason`. The `discover` and `setup` commands no longer promise a price band or an expected cost. Migration: none for users; an account that turns on `show_cost` still sees the cost of a run.
 
 ## [0.9.4] - 2026-11-01

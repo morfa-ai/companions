@@ -14,11 +14,11 @@ Run a human-steered brainstorm with Companions. Produce a few understandable dir
 - Compress before every human review.
 - Treat the user's reactions as new material.
 - Prefer a few different mechanisms over many cosmetic variants.
-- Preserve meaningful disagreement and uncertainty.
+- Preserve meaningful disagreement and live tension.
 - You orchestrate. Companions are thinkers; they do not own the workflow or speak for the user.
 - Calibrate to the user's preferred tone of voice.
 
-Compression rewrites an idea so it is understandable in one reading: ordinary words, concrete behavior, an explicit connection to the problem, and the most important tradeoff. It may remove repetition, but must not change the mechanism, erase a constraint, or turn uncertainty into fact.
+Compression rewrites an idea so it is understandable in one reading: ordinary words, concrete behavior, an explicit connection to the problem, and the price of admission. It may remove repetition, but must not change the mechanism, strip a coined noun that carries the idea, erase a constraint, or state as settled what a thinker left open.
 
 ## Set up the brainstorm
 
@@ -55,10 +55,9 @@ The four numbered files must stand on their own. Keep raw output in `working/` o
 Draft `00-charter.md` in plain language:
 
 - the problem and why it matters;
-- important context and hard constraints;
-- what a useful idea should achieve;
-- what is out of scope;
-- consequential unknowns;
+- what already exists and runs;
+- hard constraints and what is out of scope;
+- the exact point that needs new directions;
 - the approved thinkers and idea counts.
 
 **Checkpoint 1:** Show the charter and stop. Generate no ideas until the user corrects or approves the frame.
@@ -71,13 +70,13 @@ Pool, deduplicate, and compress the responses into `01-first-ideas.md`. Each ide
 
 - **The idea:** a complete explanation in two to four sentences;
 - **How it helps:** its explicit connection to the problem;
-- **Main tradeoff:** the central cost, risk, or unknown.
+- **Price of admission:** what you have to give up or commit to for this to work.
 
 **Checkpoint 2:** Show the file and stop. Invite free-form reactions: useful, wrong, missing, surprising, worth combining. Append a plain-language summary of the feedback, and clarify only meaning that is uncertain.
 
 ## Stage 2: Develop and cross-pollinate
 
-Continue with each thinker as the `using-companions` skill says under "Rounds" of "How to speak to a Companion". Give every thinker the compressed first ideas and the user's feedback, and ask what they would build from the useful directions and what would fill the important gaps. Combining ideas is optional; do not create hybrids for their own sake.
+Continue each thinker in its own thread, as the `using-companions` skill says under "Rounds" of "How to speak to a Companion": a short, casual follow-up of one to three sentences on the single most alive thread of its first answer, steered by what the user reacted to. Pose at most one other thinker's strongest move as a toy ("purely for the fun of it, what if…"). Never paste the full set of idea cards into the prompt. Combining ideas is optional; do not create hybrids for their own sake.
 
 Compress the result into `02-developed-ideas.md` with the same self-contained card structure. A reference or a lineage never substitutes for explaining the idea.
 
@@ -85,15 +84,15 @@ Compress the result into `02-developed-ideas.md` with the same self-contained ca
 
 ## Stage 3: Converge
 
-Ask the same thinkers what would have to change first to make each remaining direction real. Judge the answers yourself for clarity, relevance, distinctness, and tradeoffs. Then write `03-final-ideas.md` for someone who has read only the problem. Begin with a short restatement of the problem, and keep the smallest set that preserves genuinely different useful directions.
+Ask the same thinkers what would have to change first to make each remaining direction real. Judge the answers yourself for clarity, relevance, distinctness, and the price of admission. Then write `03-final-ideas.md` for someone who has read only the problem. Begin with a short restatement of the problem, and keep the smallest set that preserves genuinely different useful directions.
 
 Each final idea includes:
 
 - **The idea:** what changes and how it works;
 - **Why it addresses the problem:** the direct connection;
 - **What makes it distinct:** its different mechanism or assumption;
-- **Main tradeoff:** the central risk, cost, or open question;
-- **Small next step:** the simplest way to learn whether it is worth developing.
+- **Price of admission:** what you have to give up or commit to;
+- **First move:** the concrete piece to build or cut on day one to make it real.
 
 Leave out debate logs, votes, opaque ids, unexplained metaphors, and claims of validation by agreement between Companions.
 

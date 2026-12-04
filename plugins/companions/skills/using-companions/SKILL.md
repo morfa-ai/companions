@@ -39,7 +39,7 @@ The user's input is proper when all three hold:
 
 When the input is proper, give the Companions the user's original material and words, not your summary of them. A summary keeps the claims and drops the concrete steps, and a Companion that reviews your summary is reviewing you. Keep that material as it is, and write the ground and the question around it as "How to speak to a Companion" says, with only what the Companion cannot see: expanded acronyms, constraints you know, and the exact point that needs another view.
 
-When the input is not proper, help the user craft the message. Ask at least one clarifying question, and keep asking until you understand the task. Asking is a natural, expected part of using Companions. Then write the message as "How to speak to a Companion" says, with the original material wherever it exists. If you wrote parts of the message from your own understanding rather than from the user's words, show it to the user and let them correct it before you consult.
+When the input is not proper, help the user craft the message. When a missing piece would change the consultation and you cannot read it from the workspace or this conversation, ask the user one direct question for it, and keep asking until you understand the task. Then write the message as "How to speak to a Companion" says, with the original material wherever it exists. If you wrote parts of the message from your own understanding rather than from the user's words, show it to the user and let them correct it before you consult.
 
 ## How to speak to a Companion
 
@@ -120,19 +120,19 @@ A remembered fact about Companions is a starting point, not the current state: t
 Companion responses are source material, not final wording.
 
 - Translate and compress each response into the user's language, level of detail, and preferred structure.
-- Calibrate to the user's preferred tone of voice. Pitch the summary at that level instead of mirroring the Companion's sophistication.
+- Calibrate to the user's preferred tone of voice. Pitch the summary at that level instead of mirroring the Companion's sophistication, and keep the load-bearing nouns a Companion coined, explained in the user's words where needed.
 - Use plain language, sentences, and meaningful headings by default.
-- Preserve each Companion's distinct claim, reasoning, uncertainty, and disagreement. Translation must not flatten voices into consensus.
+- Preserve each Companion's distinct claim, reasoning, live tension, and disagreement. Translation must not flatten voices into consensus.
 - Attribute every view. If several Companions answered, show their views separately, then add your own synthesis in a separate, labelled section.
 - Offer the raw responses when the user wants nuance or detail.
 - Never invent a Companion's answer when a run fails.
 
-Compression removes repetition and shorthand while keeping the mechanism, the important constraint, and the main tradeoff.
+Compression removes repetition and throat-clearing while keeping the Companion's coined nouns, the mechanism, the hard constraint, and the price of admission.
 
 Read the answers with care:
 
-- One run is a hypothesis about a Companion, not a trait. Report what a single run showed as a hypothesis.
-- Agreement between Companions is weak evidence. A shared underlying model, a shared source, or the way the question was asked produces agreement on its own.
+- One run is a hypothesis about a Companion, not a trait: what a single run showed about the Companion itself is a hypothesis. Present the substance of its answer as it stands.
+- Agreement between Companions is weak evidence, not proof. A shared underlying model, a shared source, or the way the question was asked produces agreement on its own.
 - The Companion that argues best is a reason to check harder, not a reason to trust it. When the user needs to know who is right, offer the settling test in [the perspective workflow](references/perspective.md).
 
 ## First use and protocol
