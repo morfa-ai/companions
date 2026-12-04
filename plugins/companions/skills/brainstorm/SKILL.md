@@ -64,7 +64,7 @@ Draft `00-charter.md` in plain language:
 
 ## Stage 1: Independent ideas
 
-Write to every thinker as the `using-companions` skill says under "How to speak to a Companion": the charter's problem, context, and constraints as the ground, the relevant material as it is, and one open question about what could be done. The agreed number of ideas is the only format you ask for. Consult them independently, so none sees another's first ideas.
+Write to every thinker as the `using-companions` skill says under "How to speak to a Companion": the charter's problem, context, and constraints as the ground, the relevant material as it is, and one open question about what to build or change next, with no idea count or format in the prompt. Keep the agreed number of ideas for your own selection, and when a thinker's count is above one, draw a further distinct direction with a short follow-up in the same thread. Consult them independently, so none sees another's first ideas.
 
 Pool, deduplicate, and compress the responses into `01-first-ideas.md`. Each idea has:
 
