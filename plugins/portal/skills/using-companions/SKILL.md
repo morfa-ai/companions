@@ -88,7 +88,7 @@ Entries are Companion names or `cmp_<uuid>` ids. `participants` also accepts `te
 consult(mode="answer", main="Ada", prompt=...)
 ```
 
-For an ordinary one-person question, use `mode="answer"` with `main=<the Companion>`. If the user has an everyday Companion, keep that choice in the memory file (see "Memory") and send it as `main` on each later call; do not re-ask once agreed, and never imply the choice is permanent. If none is agreed yet, propose one and agree with the user first.
+For an ordinary one-person question, use `mode="answer"` with `main=<the Companion>`. If the user has an everyday Companion, keep that choice in the memory file (see "Memory") and send it as `main` on each later call; do not re-ask once agreed, and never imply the choice is permanent. If none is agreed yet, propose one and agree with the user first. If the host's own memory already names one from an earlier version of this skill, propose moving it into the memory file.
 
 When the user asks for Companions without naming one:
 
