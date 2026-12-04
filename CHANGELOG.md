@@ -8,6 +8,26 @@ From plugin 0.9.2, API 0.9.12 and Portal 0.9.7 versions advance independently.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-04
+
+### Removed
+
+- **Breaking:** `companions` and `portal`: the `perspective` skill is removed, and `/companions:perspective` and `/portal:perspective` no longer exist. Its workflow is now `references/perspective.md` of the `using-companions` skill, which links it for several independent views, a structured critique, or a decision that needs coverage. Migration: ask for a second opinion, a critique, or several independent views; the `using-companions` skill starts and follows the workflow.
+
+### Added
+
+- `companions` and `portal`: the `using-companions` skill judges the user's input before a consultation. It sends the user's original material and words when the input states the outcome, holds the material and needs no context only the agent has; otherwise it helps the user write the message and shows any part it wrote itself before consulting.
+- `companions` and `portal`: the skill tells the agent how to read answers: one run is a hypothesis about a Companion, agreement between Companions is weak evidence, and the Companion that argues best is a reason to check harder. The perspective workflow offers a settling test on a closed case with a known outcome, with each Companion run at least twice.
+- `companions` and `portal`: the skill checks a remembered Companion, mode or setting with `list_companions` or `list_params` the first time in a session that it relies on it.
+- `companions` and `portal`: for confidential material, the skill asks the user and then sends `zdr: "on"` on `consult`, and relays a refusal. It needs API 0.11.0 or Portal 0.12.0, where `zdr` is the string `on`, `safety` or `off`.
+- `portal`: the skill keeps the everyday Companion and the lessons the user approves in `~/.portal/memory/companions.md`, and reads and writes no other file in `~/.portal`. A new reference, `references/learning.md`, defines four labels and six signals for proposing a lesson, each with a test and an example that fires it and one that does not.
+
+### Changed
+
+- `companions` and `portal`: the `brainstorm` skill starts when the user asks to brainstorm or when creative work would clearly gain from several different directions, and no longer on routine design of features, components or behaviour. It points at the `using-companions` skill for judging the input and choosing Companions.
+- **Breaking:** `companions` and `portal`: the protocol reference no longer names `cost` and `balance_after` in partial, failed and cancelled results, which API 0.11.0 and Portal 0.12.0 removed; the Portal reference no longer quotes the partial-answer hints and says to act on `partial_reason`. The `discover` and `setup` commands no longer promise a price band or an expected cost. Migration: none for users; an account that turns on `show_cost` still sees the cost of a run.
+- `scripts/check-skills.py` checks the shared `client-tools.md` in the `using-companions` and `brainstorm` skills of each plugin, four copies instead of six.
+
 ## [0.9.4] - 2026-11-01
 
 ### Changed
