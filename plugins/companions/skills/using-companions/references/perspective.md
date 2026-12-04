@@ -51,7 +51,7 @@ The synthesis is your judgment, not a fabricated consensus.
 When the user needs to know which Companion is right rather than which argues best, offer a settling test:
 
 1. Pick a closed case with a known outcome that the Companions cannot look up: a past decision of the user's whose result is known, or a bug that is already fixed.
-2. Give every Companion the same case without the outcome, with the same frame and settings: the case as the ground and one question about what they would do, without the freedom clause, so that every answer can be compared with the outcome.
+2. Give every Companion the same case without the outcome, with the same frame and settings: the case stated as settled, without its known result, and one question about what they would do, without the freedom clause, so that every answer can be compared with the outcome.
 3. Run each Companion at least twice.
 4. Compare each answer with the known outcome, and report how each Companion did on each run.
 
