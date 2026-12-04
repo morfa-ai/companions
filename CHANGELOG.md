@@ -27,7 +27,6 @@ From plugin 0.9.2, API 0.9.12 and Portal 0.9.7 versions advance independently.
 
 - `companions` and `portal`: the `brainstorm` skill starts when the user asks to brainstorm or when creative work would clearly gain from several different directions, and no longer on routine design of features, components or behaviour. It points at the `using-companions` skill for judging the input and choosing Companions.
 - **Breaking:** `companions` and `portal`: the protocol reference no longer names `cost` and `balance_after` in partial, failed and cancelled results, which API 0.11.0 and Portal 0.12.0 removed; the Portal reference no longer quotes the partial-answer hints and says to act on `partial_reason`. The `discover` and `setup` commands no longer promise a price band or an expected cost. Migration: none for users; an account that turns on `show_cost` still sees the cost of a run.
-- `scripts/check-skills.py` checks the shared `client-tools.md` in the `using-companions` and `brainstorm` skills of each plugin, four copies instead of six.
 
 ## [0.9.4] - 2026-11-01
 
