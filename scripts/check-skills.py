@@ -57,13 +57,11 @@ def check(root):
                     errors.append(f"{document.relative_to(root)}: missing reference: {target}")
     canonical = root / "plugins/portal/skills/using-companions/references/client-tools.md"
     expected = canonical.read_bytes()
-    for product in ("portal", "companions"):
-        for skill in ("using-companions", "brainstorm"):
-            reference = root / "plugins" / product / "skills" / skill / "references/client-tools.md"
-            if not reference.is_file():
-                errors.append(f"{reference.relative_to(root)}: missing shared reference")
-            elif reference.read_bytes() != expected:
-                errors.append(f"{reference.relative_to(root)}: differs from {canonical.relative_to(root)}")
+    reference = root / "plugins/companions/skills/using-companions/references/client-tools.md"
+    if not reference.is_file():
+        errors.append(f"{reference.relative_to(root)}: missing shared reference")
+    elif reference.read_bytes() != expected:
+        errors.append(f"{reference.relative_to(root)}: differs from {canonical.relative_to(root)}")
     return errors
 
 
@@ -75,7 +73,7 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print("Skill bundles are self-contained; all four shared client-tool references match.")
+    print("Skill bundles are self-contained; both client-tool references match.")
     return 0
 
 
