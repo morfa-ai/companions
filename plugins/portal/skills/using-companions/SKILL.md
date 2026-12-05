@@ -98,7 +98,7 @@ When the user needs to know which Companion is right rather than which argues be
 
 1. Pick a closed case with a known outcome that the Companions cannot look up: a past decision of the user's whose result is known, or a bug that is already fixed.
 2. Give every Companion the same case, stated as settled and without its known result, with the same frame and settings, and one question about what they would do, without the freedom clause, so that every answer can be compared with the outcome.
-3. Run each Companion at least twice.
+3. Run each Companion at least twice, each run a fresh consult, not a continued thread.
 4. Compare each answer with the known outcome, and report how each Companion did on each run as a finding for that kind of case, not as a lasting trait.
 
 ## First use and protocol
