@@ -1,6 +1,6 @@
 ---
 name: using-companions
-description: Use when an idea, problem, decision, draft, strategy, or ambiguity would benefit from another perspective, and suggest a Companion proactively when another view could change the result; also use when the user asks for a second opinion, a critique, or several independent views, or mentions Companions. Covers choosing and consulting Companions, running a structured perspective, presenting the answers honestly, and keeping lessons about working with Companions that the user approves. For several genuinely different creative directions, use the brainstorm skill.
+description: Use when an idea, problem, decision, draft, strategy, or ambiguity would benefit from another perspective, and suggest a Companion proactively when another view could change the result; also use when the user asks for a second opinion, a critique, or several independent views, or mentions Companions. Covers choosing and consulting Companions, running a structured perspective, and presenting the answers honestly. For several genuinely different creative directions, use the brainstorm skill.
 ---
 
 # Using Companions
@@ -88,7 +88,7 @@ Entries are Companion names or `cmp_<uuid>` ids. `participants` also accepts `te
 consult(mode="answer", main="Ada", prompt=...)
 ```
 
-For an ordinary one-person question, use `mode="answer"` with `main=<the Companion>`. If the user has an everyday Companion, keep that choice in the memory file (see "Memory") and send it as `main` on each later call; do not re-ask once agreed, and never imply the choice is permanent. If none is agreed yet, propose one and agree with the user first. If the memory file names no everyday Companion and the host's own memory names one from an earlier version of this skill, propose moving it into the memory file once; after the move, the memory file decides.
+For an ordinary one-person question, use `mode="answer"` with `main=<the Companion>`. If the user has an everyday Companion, keep that choice in the host's normal persistent memory or configuration and send it as `main` on each later call; do not re-ask once agreed, and never imply the choice is permanent. If none is agreed yet, propose one and agree with the user first.
 
 When the user asks for Companions without naming one:
 
@@ -113,7 +113,7 @@ If the user's material is confidential and the `consult` tool takes `zdr`, ask t
 
 ## Check what you remember
 
-A remembered fact about Companions is a starting point, not the current state: the everyday Companion, a Companion's name, a mode, a lesson in the memory file. Companions are added, renamed, and retired, and modes change. The first time in a session that you rely on a remembered fact, check it with the free reads: `list_companions` for Companions, `list_params` for modes, models, settings, and limits. If the live result contradicts what you remember, follow the live result and see signal 1 under "Learn from experience".
+A remembered fact about Companions is a starting point, not the current state: the everyday Companion, a Companion's name, a mode. Companions are added, renamed, and retired, and modes change. The first time in a session that you rely on a remembered fact, check it with the free reads: `list_companions` for Companions, `list_params` for modes, models, settings, and limits. If the live result contradicts what you remember, follow the live result, and tell the user when their everyday Companion is gone.
 
 ## Present the result
 
@@ -134,33 +134,6 @@ Read the answers with care:
 - One run is a hypothesis about a Companion, not a trait: what a single run showed about the Companion itself is a hypothesis. Present the substance of its answer as it stands.
 - Agreement between Companions is weak evidence, not proof. A shared underlying model, a shared source, or the way the question was asked produces agreement on its own.
 - The Companion that argues best is a reason to check harder, not a reason to trust it. When the user needs to know who is right, offer the settling test in [the perspective workflow](references/perspective.md).
-
-## Memory
-
-Portal keeps one memory file for working with Companions: `~/.portal/memory/companions.md`. Plugin updates never touch it.
-
-- Read it the first time in a session that this skill runs. If it does not exist, nothing is recorded yet.
-- It holds the user's everyday Companion and the lessons the user approved, in the format of [the learning reference](references/learning.md).
-- Write to it only after the user agrees to the change. Create the file and its folder with the first approved entry.
-- Read and write only this file. Never list, read, or change any other file in `~/.portal`; it holds the user's credentials.
-- If the host refuses the write, tell the user once what you would have recorded, and continue without recording it.
-
-This skill decides how the service works: tools, fields, modes, statuses. The memory decides what this user prefers: whom to ask, how to frame a question, how to present answers. When a lesson contradicts this skill on how the service works, follow this skill and propose changing the lesson.
-
-## Learn from experience
-
-Propose a new or changed lesson only when one of six signals fires:
-
-1. **Service change**: a live read, a refusal, or a rule of this skill contradicts a recorded lesson or a saved choice.
-2. **Lesson confirmed in real work**: a `[test]` or `[untested]` lesson was applied to the user's real task and the outcome is known.
-3. **Lesson failed**: a lesson was followed and the outcome contradicted it.
-4. **Repeat differs**: the same Companion, mode, and material gave a result that contradicts a recorded lesson.
-5. **Same mistake twice**: you made the same mistake in operating Companions a second time.
-6. **User correction**: the user told you to work with Companions differently from now on.
-
-Before you propose, apply the signal's test in [the learning reference](references/learning.md). A signal fires only when every part of its test holds. Trivial or ambiguous events never fire one. The result of a settling test may also become a `[test]` lesson.
-
-Record a lesson only after the user approves it. Give every lesson a date and one of the labels `[practice]`, `[test]`, `[self-report]`, or `[untested]`, defined in the learning reference. Never change a label to a stronger one without a new result. When you use a recorded lesson in advice to the user, state its label.
 
 ## First use and protocol
 
