@@ -10,6 +10,6 @@ The user invoked `/consult $ARGUMENTS`.
 1. Decide whether the description refers to something in the current session (a file, draft, decision, or discussion above) or a standalone problem. When it refers to the session, pull the relevant context — material, constraints, what was already tried — into the consultation prompt. When the user is following up on a Companion's earlier answer from this session, prefer `continue_from` with that job id over restating it; Portal keeps threads only when thread gathering is on in `portal settings`, and otherwise `continue_from` returns `threads_disabled`, so restate the context in a fresh consult.
 2. Judge whether the ask suits a single Companion or several genuinely different perspectives.
 3. If the right Companion, count, or mode is unclear, suggest the `discover` tool to have the system propose the best setup for this input.
-4. Run the consultation as the `using-companions` skill describes — it is the single home for how the system works (receipts, tool declarations, errors, presentation).
+4. Run the consultation as the `using-companions` skill describes: how to frame the prompt, whom to ask, and how to present the answers.
 
 On a needs-auth state, or an `authenticate` tool on this server, do not call it: use the `/setup` walkthrough.

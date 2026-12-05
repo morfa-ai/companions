@@ -103,4 +103,4 @@ When the user needs to know which Companion is right rather than which argues be
 
 ## First use and protocol
 
-On first use, run the `/setup` flow. For statuses, errors, and partial answers that the tools do not explain, follow [the consultation protocol](references/protocol.md).
+On first use, run the `/setup` flow. Do not ask the user to clear or restart the session. For statuses, errors, and partial answers that the tools do not explain, follow [the consultation protocol](references/protocol.md).
