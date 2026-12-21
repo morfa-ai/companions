@@ -21,7 +21,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - The `using-companions` skill no longer repeats what the server instructions and the tool descriptions already tell the agent (choosing `main` and `participants`, paging the directory, billing and collecting runs, declaring tools, cancelling), and the protocol reference keeps only how to continue a thread, the statuses `ambiguous`, `decision` and `failed`, the error format and partial answers.
-- **Breaking:** the protocol reference no longer names `cost` and `balance_after` in partial, failed and cancelled results, which API 0.11.0 and Portal 0.12.0 removed, no longer quotes the partial-answer hints and says to act on `partial_reason`. The `discover` and `setup` commands no longer promise a price band or an expected cost. Migration: none for users; an account that turns on `show_cost` still sees the cost of a run.
+- **Breaking:** the protocol reference no longer names `cost` and `balance_after` in partial, failed and cancelled results, which API 0.11.0 and Portal 0.12.0 removed, no longer quotes the partial-answer hints and says to act on `partial_reason`. It no longer names the partial reason `pause_cycle_cap`, which API 0.12.0 removes, and names `content_withheld`. The `discover` and `setup` commands no longer promise a price band or an expected cost. Migration: none for users; an account that turns on `show_cost` still sees the cost of a run.
 
 [Unreleased]: https://github.com/morfa-ai/companions/compare/portal-v0.10.0...HEAD
 [0.10.0]: https://github.com/morfa-ai/companions/releases/tag/portal-v0.10.0
