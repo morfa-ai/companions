@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
-# Bump both plugin versions across all manifests, then commit.
+# Bump the version of one plugin across its manifests, then commit.
+# Each plugin has its own version, changelog and tag: PLUGIN-vX.Y.Z.
 #
 # Usage:
-#   scripts/bump-version.sh show
-#   scripts/bump-version.sh patch | minor | major
-#   scripts/bump-version.sh set X.Y.Z[-PRERELEASE]   e.g. set 1.0.0-alpha
-#   scripts/bump-version.sh changed [BASE [HEAD]]
-#       exit 0 if shipping paths changed (plugins/, .claude-plugin/, .agents/)
+#   scripts/bump-version.sh PLUGIN show
+#   scripts/bump-version.sh PLUGIN patch | minor | major
+#   scripts/bump-version.sh PLUGIN set X.Y.Z[-PRERELEASE]   e.g. set 1.0.0-alpha
+#   scripts/bump-version.sh PLUGIN changed [BASE [HEAD]]
+#       exit 0 if the plugin's shipping paths changed
+#         (plugins/PLUGIN/, .claude-plugin/, .agents/)
 #       exit 1 if nothing relevant changed (README, scripts/ don't count)
 #       defaults: BASE=HEAD~1, HEAD=HEAD
+#   PLUGIN is portal or companions.
 #
 # Flags:
 #   --no-commit         update files but don't commit/tag
@@ -17,32 +20,18 @@
 #   --message-suffix S  append S to the commit message (e.g. " [skip ci]")
 #
 # Updates version fields in:
-#   plugins/companions/.claude-plugin/plugin.json .version
-#   plugins/companions/.codex-plugin/plugin.json  .version
-#   plugins/portal/.claude-plugin/plugin.json     .version
-#   plugins/portal/.codex-plugin/plugin.json      .version
-#   .claude-plugin/marketplace.json              .plugins[].version
+#   plugins/PLUGIN/.claude-plugin/plugin.json  .version
+#   plugins/PLUGIN/.codex-plugin/plugin.json   .version
+#   .claude-plugin/marketplace.json            the PLUGIN entry's .version
 #
-# Then creates commit "chore(release): vX.Y.Z".
+# Then creates commit "chore(release): PLUGIN-vX.Y.Z".
 # Does not push or tag — prints the commands for you to run.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
-MANIFESTS=(
-  "plugins/companions/.claude-plugin/plugin.json::.version"
-  "plugins/companions/.codex-plugin/plugin.json::.version"
-  "plugins/portal/.claude-plugin/plugin.json::.version"
-  "plugins/portal/.codex-plugin/plugin.json::.version"
-  ".claude-plugin/marketplace.json::.plugins[0].version"
-  ".claude-plugin/marketplace.json::.plugins[1].version"
-)
-
-CANONICAL="plugins/companions/.claude-plugin/plugin.json"
-CANONICAL_JQ=".version"
-
 usage() {
-  sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//' >&2
+  sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//' >&2
   exit 2
 }
 
@@ -66,8 +55,21 @@ while [[ $# -gt 0 ]]; do
 done
 set -- "${positional[@]:-}"
 
-[[ $# -ge 1 && -n "${1:-}" ]] || usage
-mode="$1"; shift
+[[ $# -ge 2 && -n "${1:-}" ]] || usage
+plugin="$1"; mode="$2"; shift 2
+case "$plugin" in
+  portal|companions) ;;
+  *) echo "error: unknown plugin: $plugin (portal or companions)" >&2; exit 2;;
+esac
+
+MANIFESTS=(
+  "plugins/$plugin/.claude-plugin/plugin.json::.version"
+  "plugins/$plugin/.codex-plugin/plugin.json::.version"
+  ".claude-plugin/marketplace.json::(.plugins[] | select(.name == \"$plugin\") | .version)"
+)
+
+CANONICAL="plugins/$plugin/.claude-plugin/plugin.json"
+CANONICAL_JQ=".version"
 
 command -v jq >/dev/null || { echo "error: jq is required (brew install jq)" >&2; exit 1; }
 
@@ -98,7 +100,7 @@ if [[ "$mode" == "changed" ]]; then
   base="${1:-HEAD~1}"
   head="${2:-HEAD}"
   changed="$(git -C "$ROOT" diff --name-only "$base" "$head" -- \
-    'plugins' '.claude-plugin' '.agents' 2>/dev/null || true)"
+    "plugins/$plugin" '.claude-plugin' '.agents' 2>/dev/null || true)"
   if [[ -n "$changed" ]]; then
     echo "shipping-path changes between $base..$head:"
     echo "$changed" | sed 's/^/  /'
@@ -141,8 +143,8 @@ if [[ "$allow_dirty" -eq 0 && -n "$(git -C "$ROOT" status --porcelain)" ]]; then
   exit 1
 fi
 
-if git -C "$ROOT" rev-parse -q --verify "refs/tags/v${new_version}" >/dev/null; then
-  echo "error: tag v${new_version} already exists" >&2
+if git -C "$ROOT" rev-parse -q --verify "refs/tags/${plugin}-v${new_version}" >/dev/null; then
+  echo "error: tag ${plugin}-v${new_version} already exists" >&2
   exit 1
 fi
 
@@ -151,7 +153,7 @@ if [[ "$dry_run" -eq 1 ]]; then
   for entry in "${MANIFESTS[@]}"; do
     echo "  ${entry%%::*}  (${entry##*::})"
   done
-  echo "[dry-run] would commit and tag v${new_version}"
+  echo "[dry-run] would commit and tag ${plugin}-v${new_version}"
   exit 0
 fi
 
@@ -171,9 +173,9 @@ fi
 for entry in "${MANIFESTS[@]}"; do
   git -C "$ROOT" add "${entry%%::*}"
 done
-git -C "$ROOT" commit -m "chore(release): v${new_version}${message_suffix}"
+git -C "$ROOT" commit -m "chore(release): ${plugin}-v${new_version}${message_suffix}"
 
 echo
-echo "committed release v${new_version}"
+echo "committed release ${plugin}-v${new_version}"
 echo "tag and push it:"
-echo "  git tag v${new_version} && git push origin HEAD v${new_version}"
+echo "  git tag ${plugin}-v${new_version} && git push origin HEAD ${plugin}-v${new_version}"
