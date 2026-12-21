@@ -10,6 +10,6 @@ The user invoked `/consult $ARGUMENTS`.
 1. Decide whether the description refers to something in the current session (a file, draft, decision, or discussion above) or a standalone problem. When it refers to the session, pull the relevant context — material, constraints, what was already tried — into the consultation prompt.
 2. Judge whether the ask suits a single Companion or several genuinely different perspectives.
 3. If the right Companion, count, or mode is unclear, suggest the `discover` tool to have the system propose the best setup for this input.
-4. Run the consultation as the `using-companions` skill describes: how to frame the prompt, whom to ask, and how to present the answers.
+4. Run the consultation as the `using-companions` skill describes — it is the single home for how the system works (receipts, tool declarations, errors, presentation).
 
 On 401 or an authentication failure, use the `/setup` walkthrough.
