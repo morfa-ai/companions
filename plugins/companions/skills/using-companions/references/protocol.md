@@ -25,7 +25,7 @@ Treat the response status as the next action:
 
 Remote error results use `{status: "error", http_status, body}`, where `body` is the API's error response as sent. Read the error type and message inside it: `body.details` carries `error_type` and `message`, and a framework error carries `body.detail` instead (a message string or a list of validation errors).
 
-A 422 rejection lists what the API currently accepts — relay it and adjust rather than pre-judging what is enabled. `list_params` shows the currently available modes, models, settings, and limits. `list_params` reports `pause_cycle_cap`, `max_tool_output_bytes`, `max_tool_outputs_total_bytes` and `max_tool_iters`; read their current values from `list_params`.
+A 422 rejection lists what the API currently accepts — relay it and adjust rather than pre-judging what is enabled. `list_params` shows the currently available modes, models, settings, and limits. `list_params` reports `max_companion_steps`, `max_tool_output_bytes` and `max_tool_outputs_total_bytes`; read their current values from `list_params`.
 
 `local_tools` is a Portal-only `consult` field; the remote MCP does not accept it.
 
