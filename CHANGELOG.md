@@ -1,12 +1,14 @@
 # Changelog
 
-All notable changes to the Companions and Portal plugins are documented in this
-file.
+This file documents the changes to the Companions and Portal plugins up to
+0.9.4, while both plugins shared one version and the tag `vX.Y.Z`. After 0.9.4
+each plugin has its own version, changelog and tag:
+
+- `portal`: [`plugins/portal/CHANGELOG.md`](plugins/portal/CHANGELOG.md), tagged `portal-vX.Y.Z`.
+- `companions`: [`plugins/companions/CHANGELOG.md`](plugins/companions/CHANGELOG.md), tagged `companions-vX.Y.Z`.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 From plugin 0.9.2, API 0.9.12 and Portal 0.9.7 versions advance independently.
-
-## [Unreleased]
 
 ## [0.9.4] - 2026-11-01
 
@@ -271,7 +273,6 @@ remote MCP.
 - Commands: `/companions-balance`, `/companions-consult`, `/companions-discover`, `/companions-setup`. (`b5de196`)
 - CI workflow for automatic version bumping and a `bump-version.sh` script. (`b5de196`)
 
-[Unreleased]: https://github.com/neurowelt/companions/compare/main...HEAD
 [0.9.4]: https://github.com/neurowelt/companions/releases/tag/v0.9.4
 [0.9.3]: https://github.com/neurowelt/companions/releases/tag/v0.9.3
 [0.9.2]: https://github.com/neurowelt/companions/releases/tag/v0.9.2
